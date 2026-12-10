@@ -1,0 +1,7 @@
+{
+  "name": "t3code",
+  "displayName": "T3 Code",
+  "titleId": "0x54330001",
+  "entry": "index.tsx",
+  "fonts": [{ "family": "lucide", "weight": 400, "path": "../react-native-xbox-360/native/assets/fonts/lucide.ttf" }]
+}

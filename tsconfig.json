@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "react": [
+        "../react-native-xbox-360/node_modules/@types/react/index.d.ts"
+      ],
+      "react/jsx-runtime": [
+        "../react-native-xbox-360/node_modules/@types/react/jsx-runtime.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "index.tsx",
+    "src"
+  ]
+}

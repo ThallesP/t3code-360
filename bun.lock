@@ -1,0 +1,43 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "t3code-360",
+      "dependencies": {
+        "react": "19.3.1",
+        "react-native": "link:../react-native-xbox-360/packages/react-native",
+        "xpo-audio": "link:../react-native-xbox-360/packages/xpo-audio",
+        "xpo-device": "link:../react-native-xbox-360/packages/xpo-device",
+        "xpo-haptics": "link:../react-native-xbox-360/packages/xpo-haptics",
+        "xpo-storage": "link:../react-native-xbox-360/packages/xpo-storage",
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.0",
+        "rnx": "link:../react-native-xbox-360/packages/cli",
+        "typescript": "^5.9.0",
+      },
+    },
+  },
+  "packages": {
+    "@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
+
+    "csstype": ["csstype@3.2.4", "", {}, "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="],
+
+    "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
+
+    "react-native": ["react-native@link:../react-native-xbox-360/packages/react-native", {}],
+
+    "rnx": ["rnx@link:../react-native-xbox-360/packages/cli", { "bin": { "rnx": "src/cli.ts" } }],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "xpo-audio": ["xpo-audio@link:../react-native-xbox-360/packages/xpo-audio", {}],
+
+    "xpo-device": ["xpo-device@link:../react-native-xbox-360/packages/xpo-device", {}],
+
+    "xpo-haptics": ["xpo-haptics@link:../react-native-xbox-360/packages/xpo-haptics", {}],
+
+    "xpo-storage": ["xpo-storage@link:../react-native-xbox-360/packages/xpo-storage", {}],
+  }
+}
