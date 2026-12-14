@@ -1,6 +1,9 @@
 {
   "name": "t3code",
   "displayName": "T3 Code",
+  "description": "T3 Code on your Xbox 360: browse threads, watch agents work and send prompts with a controller.",
+  "publisher": "T3 Code",
+  "icon": "assets/icon.png",
   "titleId": "0x54330001",
   "entry": "index.tsx",
   "fonts": [{ "family": "lucide", "weight": 400, "path": "../react-native-xbox-360/native/assets/fonts/lucide.ttf" }]

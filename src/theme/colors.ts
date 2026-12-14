@@ -25,3 +25,5 @@ export const buttonColors = {
   x: "#2f82e6",
   y: "#f2b705",
 };
+
+export const playerColors = ["#5dc21e", "#e3352b", "#2f82e6", "#f2b705", "#a855f7", "#06b6d4", "#f97316", "#ec4899"];

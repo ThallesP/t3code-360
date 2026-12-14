@@ -7,6 +7,7 @@ const providerIcons: Record<Provider, { name: IconName; color: string }> = {
   gemini: { name: "sparkle", color: "#6ea8fe" },
   muse: { name: "infinity", color: "#3b82f6" },
   antigravity: { name: "triangle", color: "#a78bfa" },
+  other: { name: "bot", color: "#a3a3a3" },
 };
 
 export type ProviderIconProps = {

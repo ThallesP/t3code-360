@@ -1,23 +1,20 @@
-import { useCallback, useEffect, useRef } from "react";
-import { BackHandler, ScrollView, StyleSheet, Text, View, type NativeMethods } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View, type NativeMethods } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "../components/icon/icon";
-import { projects } from "../data/seed";
-import { isActive, type Thread } from "../entities/thread";
+import { isActive } from "../entities/thread";
 import { useThreads } from "../threads/threads-store";
 import { colors } from "../theme/colors";
+import { ScreenSizeModal } from "../settings/screen-size-modal";
 import { ThreadRow } from "./thread-row";
 
-const projectById = new Map(projects.map((project) => [project.id, project]));
-
-function projectOf(thread: Thread) {
-  return projectById.get(thread.projectId) ?? projects[projects.length - 1];
-}
-
 export function Sidebar() {
-  const { threads, selectedId, dispatch } = useThreads();
+  const { threads, settledCount, selectedId, projectOf, dispatch } = useThreads();
   const recent = threads.filter((thread) => !isActive(thread));
   const working = threads.filter(isActive);
 
+  const insets = useSafeAreaInsets();
+  const [isScreenSizeOpen, setIsScreenSizeOpen] = useState(false);
   const selectedRowRef = useRef<NativeMethods>(null);
   const handleSelect = useCallback((threadId: string) => dispatch({ type: "select", threadId }), [dispatch]);
 
@@ -29,8 +26,16 @@ export function Sidebar() {
     return () => subscription.remove();
   }, []);
 
+  function handleOpenScreenSize() {
+    setIsScreenSizeOpen(true);
+  }
+
+  function handleCloseScreenSize() {
+    setIsScreenSizeOpen(false);
+  }
+
   return (
-    <View style={styles.sidebar}>
+    <View style={[styles.sidebar, { width: SIDEBAR_WIDTH + insets.left, paddingTop: insets.top, paddingLeft: 6 + insets.left }]}>
       <View style={styles.header}>
         <Icon name="panel-left" size={16} color={colors.muted} />
         <Text style={styles.wordmark}>
@@ -59,22 +64,27 @@ export function Sidebar() {
       ))}
       <View style={styles.section}>
         <Text style={styles.sectionLabel}>Settled</Text>
-        <Text style={styles.sectionCount}>43</Text>
+        <Text style={styles.sectionCount}>{settledCount}</Text>
         <Icon name="chevron-right" size={13} color={colors.subtle} />
       </View>
       <View style={styles.footer}>
-        <Icon name="settings" size={15} color={colors.subtle} />
+        <Pressable onPress={handleOpenScreenSize} style={({ focused }) => [styles.footerButton, focused && styles.footerButtonFocused]}>
+          <Icon name="settings" size={15} color={colors.subtle} />
+        </Pressable>
         <Icon name="git-pull-request" size={15} color={colors.subtle} />
         <Icon name="chart-no-axes-column" size={15} color={colors.subtle} />
         <View style={styles.footerSpacer} />
         <Icon name="circle-arrow-up" size={16} color={colors.muted} />
       </View>
+      <ScreenSizeModal visible={isScreenSizeOpen} onClose={handleCloseScreenSize} />
     </View>
   );
 }
 
+const SIDEBAR_WIDTH = 272;
+
 const styles = StyleSheet.create({
-  sidebar: { width: 272, backgroundColor: colors.sidebar, borderRightWidth: 1, borderColor: colors.border, paddingHorizontal: 6, paddingBottom: 8 },
+  sidebar: { backgroundColor: colors.sidebar, borderRightWidth: 1, borderColor: colors.border, paddingHorizontal: 6, paddingBottom: 8 },
   header: { flexDirection: "row", alignItems: "center", gap: 12, height: 44, paddingHorizontal: 8 },
   wordmark: { fontSize: 14, color: colors.foreground },
   wordmarkStrong: { fontWeight: "700" },
@@ -86,5 +96,7 @@ const styles = StyleSheet.create({
   sectionLabel: { flex: 1, fontSize: 12, color: colors.muted },
   sectionCount: { fontSize: 12, color: colors.subtle },
   footer: { flexDirection: "row", alignItems: "center", gap: 18, height: 32, paddingHorizontal: 10, marginTop: 4 },
+  footerButton: { padding: 4, margin: -5, borderRadius: 6, borderWidth: 1, borderColor: "transparent" },
+  footerButtonFocused: { borderColor: colors.focus, backgroundColor: colors.selected },
   footerSpacer: { flex: 1 },
 });

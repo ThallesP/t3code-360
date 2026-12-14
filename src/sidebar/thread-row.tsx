@@ -22,7 +22,6 @@ export const ThreadRow = memo(function ThreadRow({ ref, thread, project, isSelec
     <Pressable
       ref={ref}
       onPress={() => onSelect(thread.id)}
-      hasTVPreferredFocus={isSelected}
       style={({ focused }) => [styles.row, isSelected && styles.selected, focused && styles.focused]}
     >
       <View style={styles.meta}>

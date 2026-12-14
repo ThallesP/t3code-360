@@ -12,7 +12,9 @@
     "xpo-haptics": "link:../react-native-xbox-360/packages/xpo-haptics",
     "xpo-audio": "link:../react-native-xbox-360/packages/xpo-audio",
     "xpo-device": "link:../react-native-xbox-360/packages/xpo-device",
-    "xpo-storage": "link:../react-native-xbox-360/packages/xpo-storage"
+    "xpo-storage": "link:../react-native-xbox-360/packages/xpo-storage",
+    "react-native-safe-area-context": "link:../react-native-xbox-360/packages/react-native-safe-area-context",
+    "xpo-display": "link:../react-native-xbox-360/packages/xpo-display"
   },
   "devDependencies": {
     "rnx": "link:../react-native-xbox-360/packages/cli",

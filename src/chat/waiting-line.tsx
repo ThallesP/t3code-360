@@ -5,9 +5,10 @@ import { colors } from "../theme/colors";
 
 export type WaitingLineProps = {
   agents: Subagent[];
+  onStop: () => void;
 };
 
-export function WaitingLine({ agents }: WaitingLineProps) {
+export function WaitingLine({ agents, onStop }: WaitingLineProps) {
   return (
     <View style={styles.line}>
       <Icon name="loader-circle" size={13} color={colors.muted} />
@@ -15,7 +16,7 @@ export function WaitingLine({ agents }: WaitingLineProps) {
       <Text style={styles.names} numberOfLines={1}>
         {agents.map((agent) => agent.label).join(", ")}
       </Text>
-      <Pressable style={({ focused }) => [styles.stop, focused && styles.focused]}>
+      <Pressable onPress={onStop} style={({ focused }) => [styles.stop, focused && styles.focused]}>
         <Text style={styles.stopLabel}>Stop</Text>
       </Pressable>
     </View>

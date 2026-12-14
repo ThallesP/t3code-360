@@ -14,6 +14,12 @@
       ],
       "react/jsx-runtime": [
         "../react-native-xbox-360/node_modules/@types/react/jsx-runtime.d.ts"
+      ],
+      "react-native": [
+        "../react-native-xbox-360/packages/react-native/src/index.ts"
+      ],
+      "xpo-*": [
+        "../react-native-xbox-360/packages/xpo-*/src/index.ts"
       ]
     }
   },
